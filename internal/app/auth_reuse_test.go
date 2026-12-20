@@ -16,7 +16,6 @@ import (
 	"github.com/angelmsger/openobserve-cli/internal/config"
 	cerrors "github.com/angelmsger/openobserve-cli/pkg/errors"
 	"github.com/spf13/cobra"
-	"github.com/zalando/go-keyring"
 )
 
 // The decision itself is agent-cli-kit/reuse's and tested there. These tests
@@ -350,7 +349,7 @@ func TestAuthReuseRejectsTargetOverridesAndUnknownSource(t *testing.T) {
 }
 
 func TestAuthReuseCommandVerifiesNativeStoredCredential(t *testing.T) {
-	keyring.MockInit()
+	credstore.MockInit()
 	requests := 0
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		requests++
@@ -389,7 +388,7 @@ func TestAuthReuseCommandVerifiesNativeStoredCredential(t *testing.T) {
 }
 
 func TestAuthReusePreservesLegacyStoreKeyUnderEquivalentOverride(t *testing.T) {
-	keyring.MockInit()
+	credstore.MockInit()
 	legacy := "https://SERVICE.example.test:443/deploy/"
 	s, _, services := reuseFixture(t,
 		config.NamedContext{Name: "personal", BaseURL: legacy, Auth: config.AuthConfig{Scheme: "basic", Username: "existing-user"}},
