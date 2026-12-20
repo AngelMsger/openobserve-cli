@@ -1,6 +1,7 @@
 package app
 
 import (
+	"github.com/angelmsger/agent-cli-kit/credstore"
 	"io"
 	"os"
 	"reflect"
@@ -9,7 +10,6 @@ import (
 
 	"github.com/angelmsger/openobserve-cli/internal/config"
 	cerrors "github.com/angelmsger/openobserve-cli/pkg/errors"
-	"github.com/zalando/go-keyring"
 )
 
 // isolateConfig points the command tree at a mocked keychain, a clean
@@ -17,7 +17,7 @@ import (
 // returns a fresh config directory.
 func isolateConfig(t *testing.T) string {
 	t.Helper()
-	keyring.MockInit()
+	credstore.MockInit()
 	for _, name := range []string{
 		"OPENOBSERVE_URL", "OPENOBSERVE_ORG", "OPENOBSERVE_AUTH_SCHEME", "OPENOBSERVE_CREDENTIAL_URL",
 		"OPENOBSERVE_EMAIL", "OPENOBSERVE_PASSWORD", "OPENOBSERVE_TOKEN", "OPENOBSERVE_CONTEXT",

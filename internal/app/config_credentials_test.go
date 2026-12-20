@@ -2,6 +2,7 @@ package app
 
 import (
 	"errors"
+	"github.com/angelmsger/agent-cli-kit/credstore"
 	"net/http"
 	"net/http/httptest"
 	"os"
@@ -12,7 +13,6 @@ import (
 
 	"github.com/angelmsger/openobserve-cli/internal/auth"
 	"github.com/angelmsger/openobserve-cli/internal/config"
-	"github.com/zalando/go-keyring"
 )
 
 // A stored secret is keyed by the server's host and the scheme, so every
@@ -99,7 +99,7 @@ func resolveStoredSecret(t *testing.T, cfgDir, contextName string) (string, erro
 // differently. Editing a context across such a difference must leave the
 // credential that the edit has just saved resolvable.
 func TestConfigInitKeepsTheCredentialWhenOnlyTheURLSpellingChanges(t *testing.T) {
-	keyring.MockInit()
+	credstore.MockInit()
 	server := credentialServer(t)
 	host := strings.TrimPrefix(server.URL, "http://")
 	for _, spelling := range []string{
@@ -125,7 +125,7 @@ func TestConfigInitKeepsTheCredentialWhenOnlyTheURLSpellingChanges(t *testing.T)
 // Moving one context to another server must not remove the secret that a
 // second context on the old server still resolves.
 func TestConfigInitKeepsACredentialAnotherContextUses(t *testing.T) {
-	keyring.MockInit()
+	credstore.MockInit()
 	shared, elsewhere := credentialServer(t), credentialServer(t)
 	dir := t.TempDir()
 	runConfigInit(t, dir, "default", shared.URL, "default", "basic", "member@example.test", "shared-password")
