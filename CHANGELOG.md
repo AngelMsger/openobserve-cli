@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.19.3] - 2026-12-21
+
+### Fixed
+
+- Upgrade `agent-cli-kit` to `v0.10.1`. A headless session sharing a config
+  directory now reports incomplete replacement or logout for credentials
+  recorded in an unavailable keychain. Fresh headless accounts still use
+  the file fallback without launching D-Bus. Unix file replacement restores
+  mode `0600`. Secret Service providers can expose `login` without `ReadAlias`,
+  and malformed collection lists cause a storage error.
+
 ## [0.19.2] - 2026-12-20
 
 ### Fixed
@@ -787,7 +798,8 @@ Initial release — a read-only, agent-facing CLI for OpenObserve (O2).
   release binaries and `make install`. A generated CLI reference
   (`docs/cli/`) and a GitHub Pages landing page.
 
-[Unreleased]: https://github.com/AngelMsger/openobserve-cli/compare/v0.19.2...HEAD
+[Unreleased]: https://github.com/AngelMsger/openobserve-cli/compare/v0.19.3...HEAD
+[0.19.3]: https://github.com/AngelMsger/openobserve-cli/compare/v0.19.2...v0.19.3
 [0.19.2]: https://github.com/AngelMsger/openobserve-cli/compare/v0.19.1...v0.19.2
 [0.19.1]: https://github.com/AngelMsger/openobserve-cli/compare/v0.19.0...v0.19.1
 [0.19.0]: https://github.com/AngelMsger/openobserve-cli/compare/v0.18.0...v0.19.0
